@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM — управленческая аналитика</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>EXPIM · Аналитика продаж</h1>
+  <form id="period">
+    <label>с <input type="date" name="from"></label>
+    <label>по <input type="date" name="to"></label>
+    <button>Применить</button>
+    <button type="button" id="all">Весь период</button>
+  </form>
+  <button id="import" title="Повторная загрузка не создаёт дублей">Загрузить из API (имитация)</button>
+</header>
+
+<main>
+  <p id="msg" hidden></p>
+
+  <section id="kpi" class="cards"></section>
+  <p class="hint">Нажмите на показатель, чтобы увидеть операции, из которых он сложился.</p>
+
+  <div class="grid">
+    <section>
+      <h2>Прибыль по товарам</h2>
+      <table id="by-product"></table>
+    </section>
+    <section>
+      <h2>Площадки и структура расходов</h2>
+      <table id="by-marketplace"></table>
+    </section>
+  </div>
+
+  <section>
+    <h2>Товар × площадка</h2>
+    <table id="matrix"></table>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>Товарные остатки <small id="stock-date"></small></h2>
+      <table id="stock"></table>
+    </section>
+    <section>
+      <h2>Добавить операцию</h2>
+      <div class="forms">
+        <form id="add-purchase">
+          <h3>Поступление</h3>
+          <input type="date" name="date" required>
+          <input name="product" list="products" placeholder="Товар" required>
+          <input type="number" name="qty" min="1" placeholder="Кол-во, шт" required>
+          <input type="number" name="unit_cost" min="0" step="0.01" placeholder="Цена закупки, ₽" required>
+          <button>Добавить поступление</button>
+        </form>
+        <form id="add-sale">
+          <h3>Продажа</h3>
+          <input type="date" name="date" required>
+          <select name="marketplace"><option value="ozon">Ozon</option><option value="wb">Wildberries</option></select>
+          <input name="product" list="products" placeholder="Товар" required>
+          <input type="number" name="qty" min="1" placeholder="Кол-во, шт" required>
+          <input type="number" name="unit_price" min="0" step="0.01" placeholder="Цена за ед., ₽" required>
+          <input type="number" name="commission" min="0" step="0.01" placeholder="Комиссия, ₽">
+          <input type="number" name="logistics" min="0" step="0.01" placeholder="Логистика, ₽">
+          <input type="number" name="ads" min="0" step="0.01" placeholder="Реклама, ₽">
+          <button>Добавить продажу</button>
+        </form>
+      </div>
+      <datalist id="products"></datalist>
+    </section>
+  </div>
+
+  <section>
+    <h2>Продажи <small>— нажмите строку для расчёта себестоимости</small></h2>
+    <table id="sales"></table>
+  </section>
+  <section>
+    <h2>Поступления</h2>
+    <table id="purchases"></table>
+  </section>
+</main>
+
+<dialog id="detail">
+  <button class="close" onclick="this.closest('dialog').close()">×</button>
+  <div id="detail-body"></div>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

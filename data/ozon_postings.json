@@ -1,0 +1,18 @@
+{
+  "result": {
+    "postings": [
+      {
+        "posting_number": "41250771-0001-1",
+        "in_process_at": "2026-12-05T09:12:00Z",
+        "products": [{"sku": "OZ-778001", "quantity": 2, "price": "1500.00"}],
+        "financial_data": {"sale_commission": "300.00", "logistics": "100.00", "advertising": "150.00"}
+      },
+      {
+        "posting_number": "41250771-0002-1",
+        "in_process_at": "2026-12-07T14:40:00Z",
+        "products": [{"sku": "OZ-778002", "quantity": 2, "price": "1200.00"}],
+        "financial_data": {"sale_commission": "240.00", "logistics": "120.00", "advertising": "80.00"}
+      }
+    ]
+  }
+}

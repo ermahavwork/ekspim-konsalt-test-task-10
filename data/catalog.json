@@ -1,0 +1,11 @@
+{
+  "products": [
+    {"name": "Товар А", "ids": {"ozon": "OZ-778001", "wb": "154001"}},
+    {"name": "Товар Б", "ids": {"ozon": "OZ-778002", "wb": "154002"}}
+  ],
+  "purchases": [
+    {"date": "2026-12-01", "product": "Товар А", "qty": 1, "unit_cost": 800},
+    {"date": "2026-12-03", "product": "Товар А", "qty": 3, "unit_cost": 1000},
+    {"date": "2026-12-04", "product": "Товар Б", "qty": 5, "unit_cost": 600}
+  ]
+}

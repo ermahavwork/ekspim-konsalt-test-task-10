@@ -1,0 +1,12 @@
+[
+  {
+    "srid": "wb.8f3c1d2e7a",
+    "sale_dt": "2026-12-06T11:05:00",
+    "nm_id": 154001,
+    "quantity": 1,
+    "retail_price_withdisc_rub": 1500,
+    "ppvz_sales_commission": 150,
+    "delivery_rub": 50,
+    "advert_rub": 100
+  }
+]
